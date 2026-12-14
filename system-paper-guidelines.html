@@ -1,135 +1,471 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PART 2027 — System Paper Submission Guidelines</title>
-  <meta name="description" content="System paper submission guidelines for the Parameterized Argumentative Reasoning Task (PART 2027)." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <style>
-    .guidelines { max-width: 860px; margin-inline: auto; }
-    .guidelines h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.3; }
-    .guidelines h2 { margin-top: 2rem; }
-    .guidelines h3 { margin-top: 1.35rem; }
-    .guidelines li { margin-bottom: .35rem; }
-    .guidelines a { overflow-wrap: anywhere; }
-    .guidelines .back { margin: 0 0 1.5rem; }
-  </style>
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   PART 2027 — System Paper Submission Guidelines
+  </title>
+<meta content="System paper submission guidelines for the Parameterized Argumentative Reasoning Task (PART 2027)." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://argpart.github.io/css/styles.css" rel="stylesheet"/>
+<link href="https://argpart.github.io/assets/logo-universiteit-leiden-international.png" rel="icon" type="image/png"/>
+<link href="https://argpart.github.io/assets/logo-universiteit-leiden-international.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://argpart.github.io/assets/logo-universiteit-leiden-international.png" rel="apple-touch-icon"/>
+<link href="https://argpart.github.io/system-paper-guidelines.html" rel="canonical"/>
+<meta content="#001158" name="theme-color"/>
+<style>
+/* Page-specific layout. All colors and fonts come from the PART site stylesheet. */
+.guide-hero { padding: clamp(2.2rem, 5vw, 3.75rem) 0; border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+.guide-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 265px); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.guide-hero h1 { max-width: 24ch; margin-bottom: .65em; }
+.guide-hero .lede { max-width: 64ch; margin-bottom: 0; font-size: 1.0625rem; }
+.guide-summary { background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--orange); padding: 1.2rem; }
+.guide-eyebrow { font-family: var(--font-head); font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .85rem; }
+.guide-summary dl { margin: 0 0 1.2rem; display: grid; gap: .8rem; }
+.guide-summary dt { font-family: var(--font-head); color: var(--muted); font-size: .8rem; }
+.guide-summary dd { margin: .15rem 0 0; font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; line-height: 1.4; color: var(--blue); }
+.guide-summary dd small { font-size: .73rem; font-weight: 400; white-space: nowrap; }
+.guide-summary .btn { display: flex; justify-content: space-between; font-size: .85rem; }
+.guide-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 4vw, 3rem); padding-top: 2.5rem; padding-bottom: 3.5rem; }
+.guide-contents { position: sticky; top: 6rem; padding-right: 1rem; border-right: 1px solid var(--line); font-family: var(--font-head); font-size: .8rem; line-height: 1.5; max-height: calc(100vh - 7rem); overflow-y: auto; }
+.guide-contents ol { padding-left: 1.15rem; margin: 0; }
+.guide-contents ul { list-style: none; padding-left: .1rem; margin: .45rem 0 .7rem; }
+.guide-contents li { margin: 0 0 .6rem; }
+.guide-contents ul li { margin: 0 0 .35rem; }
+.guide-contents a { text-decoration: none; }
+.guide-contents a:hover, .guide-contents a:focus-visible { text-decoration: underline; }
+.guide-body { min-width: 0; }
+.guide-body .guide-section { padding: 0 0 2.75rem; scroll-margin-top: 1rem; }
+.guide-body .guide-section:last-child { padding-bottom: 0; }
+.guide-section h2 { margin-bottom: 1.1rem; }
+.guide-section .restrictions { margin-top: .5em; margin-bottom: 1.1em; }
+.guide-section .restrictions li { margin-bottom: .45em; }
+.guide-requirements { margin: 0; border-top: 1px solid var(--line); }
+.guide-requirements > div { display: grid; grid-template-columns: minmax(0, 185px) minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--line); padding: .8rem .1rem; }
+.guide-requirements dt { font-family: var(--font-head); font-size: .88rem; font-weight: 700; color: var(--blue); }
+.guide-requirements dd { margin: 0; overflow-wrap: anywhere; }
+.guide-chapter { padding: 1.25rem 0 .8rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.guide-chapter:first-of-type { padding-top: .25rem; }
+.guide-chapter:last-child { border-bottom: 0; padding-bottom: 0; }
+.guide-chapter h3 { margin-bottom: .7rem; }
+.guide-chapter h4 { font-size: .92rem; margin: 1.25rem 0 .5rem; }
+.guide-citation { background: var(--bg-alt); border-left: 3px solid var(--orange); padding: .85rem 1rem; }
+.guide-principles { list-style: none; padding: 0; margin: 0; }
+.guide-principles li { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+.guide-principles li:first-child { padding-top: 0; }
+.guide-principles li:last-child { border-bottom: 0; }
+.guide-principles strong { color: var(--blue); }
+@media (max-width: 900px) {
+  .guide-layout { grid-template-columns: 180px minmax(0,1fr); gap: 1.5rem; }
+  .guide-hero-grid { grid-template-columns: minmax(0,1fr) 230px; }
+}
+@media (max-width: 720px) {
+  .guide-hero-grid, .guide-layout { grid-template-columns: 1fr; }
+  .guide-hero { padding: 2rem 0; }
+  .guide-hero h1 { max-width: none; }
+  .guide-layout { padding-top: 1.5rem; gap: 1.5rem; }
+  .guide-contents { position: static; max-height: none; overflow: visible; border: 1px solid var(--line); padding: 1rem; }
+  .guide-contents ul { display: none; }
+  .guide-contents ol { margin-bottom: 0; }
+  .guide-contents ol > li:last-child { margin-bottom: 0; }
+  .guide-summary dl { grid-template-columns: 1fr 1fr; }
+  .guide-section[id], .guide-chapter[id] { scroll-margin-top: 8rem; }
+}
+@media (max-width: 480px) {
+  .guide-requirements > div { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media print {
+  .guide-contents, .guide-summary .btn { display: none; }
+  .guide-layout, .guide-hero-grid { display: block; }
+  .guide-summary { margin-top: 1rem; }
+  .guide-hero { background: #fff; }
+  .guide-chapter h3 { break-after: avoid; }
+}
+</style></head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="PART shared task home">
-        <img src="assets/logo-universiteit-leiden-international.svg" alt="Universiteit Leiden — The Netherlands" width="189" height="105" />
+<a class="skip-link" href="#main">
+   Skip to content
+  </a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a aria-label="Universiteit Leiden (The Netherlands) — home" class="brand" href="https://argpart.github.io/#top">
+<img alt="Universiteit Leiden — The Netherlands" height="105" src="https://argpart.github.io/assets/logo-universiteit-leiden-international.svg" width="189"/>
+</a>
+<nav aria-label="Main" class="site-nav">
+<a href="https://argpart.github.io/#dates">
+      Dates
+     </a>
+<a href="https://argpart.github.io/#task">
+      Task
+     </a>
+<a href="https://argpart.github.io/#example">
+      Example
+     </a>
+<a href="https://argpart.github.io/#dataset">
+      Dataset
+     </a>
+<a href="https://argpart.github.io/#submission">
+      Submit
+     </a>
+<a href="https://argpart.github.io/#evaluation">
+      Evaluation
+     </a>
+<a href="https://argpart.github.io/#organizers">
+      Organizers
+     </a>
+<a dir="rtl" href="https://argpart.github.io/ar/" lang="ar">
+      العربية
+     </a>
+<a class="nav-signup" href="https://forms.gle/4nyxSPTUZDCkgYtt7" rel="noopener" target="_blank">
+      Get updates
+     </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="hero guide-hero" id="top">
+<div class="wrap guide-hero-grid">
+
+
+
+<div class="guide-hero-copy"><p class="kicker">
+      Parameterized Argumentative Reasoning Task (PART)
+     </p><h1>
+      PART 2027 — System Paper Submission Guidelines
+     </h1><p class="lede">
+      We invite all teams participating in PART 2027 to submit a system paper. We are particularly interested in what we can learn from the different approaches: Which reasoning puzzles can the systems solve? Which ones are still difficult, and why? Below are our guidelines for preparing the papers.
+     </p></div><aside aria-label="Submission at a glance" class="guide-summary">
+<p class="guide-eyebrow">System paper submission</p>
+<dl><div><dt>Deadline</dt><dd>31 Dec 2026</dd></div><div><dt>Page limit</dt><dd>4 pages <small>+ references</small></dd></div></dl>
+<a class="btn btn-primary" href="https://openreview.net/group?id=eacl.org/EACL/2027/Workshop/ArgMining_Shared-Task_PART">Submit on OpenReview <span aria-hidden="true">↗</span></a>
+</aside></div>
+</section>
+
+
+
+
+<div class="wrap guide-layout"><aside class="guide-contents"><nav aria-label="On this page"><p class="guide-eyebrow">On this page</p><ol><li><a href="#requirements">Submission requirements</a></li><li><a href="#paper-structure">Recommended paper structure</a><ul><li><a href="#abstract">Abstract</a></li><li><a href="#introduction">Introduction</a></li><li><a href="#background">Background</a></li><li><a href="#system-description">System description</a></li><li><a href="#experimental-setup">Experimental setup</a></li><li><a href="#results-analysis">Results and analysis</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#appendix">Appendix</a></li></ul></li><li><a href="#key-principles">Key principles</a></li><li><a href="#further-information">Further information</a></li></ol></nav></aside><div class="guide-body"><section class="guide-section" id="requirements">
+
+<h2>
+      1. Submission requirements
+     </h2>
+<dl class="guide-requirements"><div><dt>Submission deadline</dt><dd>
+
+       December 31, 2026.
+      </dd></div><div><dt>Page limit</dt><dd>
+
+       4 pages, excluding references.
+      </dd></div><div><dt>Formatting</dt><dd>
+
+       Official
+       <a href="https://github.com/acl-org/acl-style-files">
+        ACL template
+       </a>.
+      </dd></div><div><dt>Paper format</dt><dd>
+
+       PDF.
+      </dd></div><div><dt>OpenReview registration</dt><dd>
+
+       Please use your institutional email addresses when registering on OpenReview.
+      </dd></div><div><dt>Suggested title format</dt><dd>
+
+       Team Name at PART 2027: Your Contribution.
+      </dd></div><div><dt>Submission platform</dt><dd>
+
+<a href="https://openreview.net/group?id=eacl.org/EACL/2027/Workshop/ArgMining_Shared-Task_PART">
+        OpenReview
+       </a>.
+      </dd></div></dl>
+
+</section><section class="guide-section" id="paper-structure">
+
+<h2>
+      2. Recommended paper structure
+     </h2>
+<div class="guide-chapter" id="abstract"><h3>
+      1. Abstract
+     </h3><p>
+      Summarize your approach and the main findings in a few sentences.
+     </p></div>
+
+<div class="guide-chapter" id="introduction"><h3>
+      2. Introduction
+     </h3><ul class="restrictions">
+<li>
+       Briefly introduce the shared task and its relevance to argumentative reasoning.
+      </li>
+<li>
+       State which subtask(s) you participated in.
+      </li>
+<li>
+       Summarize your approach and explain what is distinctive about it.
+      </li>
+<li>
+       Highlight your key findings.
+      </li>
+</ul></div>
+
+<div class="guide-chapter" id="background"><h3>
+      3. Background
+     </h3><ul class="restrictions">
+<li>
+       Briefly describe the task, including its inputs and expected outputs.
+      </li>
+<li>
+       Summarize the dataset and its main characteristics.
+      </li>
+<li>
+       Discuss previous work that is relevant to your approach.
+      </li>
+</ul><p>
+      Avoid repeating extensive details about the shared task that will be covered in the overview paper.
+     </p><p class="guide-citation">
+      Please cite the PART overview paper. For now, you can use a placeholder citation with the title
+      <em>
+       PART 2027: Shared Task on Parameterized Argumentative Reasoning
+      </em>.
+     </p></div>
+
+
+
+<div class="guide-chapter" id="system-description"><h3>
+      4. System Description
+     </h3><ul class="restrictions">
+<li>
+       Explain how your system takes a reasoning puzzle as input and produces an answer.
+      </li>
+<li>
+       Describe the models, algorithms, rules or prompts you use and explain your main design choices.
+      </li>
+<li>
+       If your system has several components, explain how they work together.
+      </li>
+<li>
+       If you submitted several runs, explain how their configurations differ.
+      </li>
+<li>
+       Use an example, a figure or pseudocode if it helps explain your approach.
+      </li>
+</ul></div>
+
+<div class="guide-chapter" id="experimental-setup"><h3>
+      5. Experimental Setup
+     </h3><p>
+      Provide the details another researcher would need to reproduce your experiments. Depending on your approach, these may include:
+     </p><ul class="restrictions">
+<li>
+       Models used, their versions, parameter counts, and licenses.
+      </li>
+<li>
+       Training and validation data, including any external or synthetic data, where permitted.
+      </li>
+<li>
+       Preprocessing, training procedures, and relevant hyperparameters.
+      </li>
+<li>
+       Prompts, decoding configurations, and post-processing procedures, where applicable.
+      </li>
+<li>
+       External tools, libraries, and computational resources.
+      </li>
+<li>
+       Evaluation metrics and model selection procedures.
+      </li>
+</ul><p>
+      Explain how your system meets the task's restrictions on model size and the use of external models and APIs, where applicable.
+     </p></div>
+
+
+
+<div class="guide-chapter" id="results-analysis"><h3>
+      6. Results and Analysis
+     </h3><p>
+      Report and analyze the results of your submitted systems.
+     </p><h4>
+      Quantitative results
+     </h4><ul class="restrictions">
+<li>
+       Report performance on all three test sets for the subtasks you participated in.
+      </li>
+<li>
+       Use the official evaluation metrics.
+      </li>
+<li>
+       Indicate which run produced each result.
+      </li>
+<li>
+       Where possible, compare your approaches with one another and with relevant baselines.
+      </li>
+</ul><h4>
+      Performance analysis
+     </h4><p>
+      What kinds of puzzles does your system solve well, and what makes others difficult? We encourage you to investigate questions such as:
+     </p><ul class="restrictions">
+<li>
+       How does performance change as the puzzles become more complex (e.g., as the argumentation graphs grow)?
+      </li>
+<li>
+       Does changing the order of the testimonies or adding irrelevant information affect performance?
+      </li>
+<li>
+       Is the system sensitive to changes in witness names or how attacks are expressed?
+      </li>
+<li>
+       How well does the system generalize to puzzles that differ from those in the training data?
+      </li>
+<li>
+       For systems with several components, how much does each component contribute?
+      </li>
+</ul><h4>
+      Error analysis
+     </h4><p>
+      Identify common errors and show a few examples of puzzles your system failed to solve. Discuss why you think it failed.
+     </p><p>
+      You may also report experiments conducted after the submission deadline. Keep these results separate from the official results, which remain unchanged.
+     </p></div>
+
+
+
+
+
+
+
+
+
+<div class="guide-chapter" id="conclusion"><h3>
+      7. Conclusion
+     </h3><p>
+      Summarize what you learned, discuss the limitations of your approach and suggest directions for future work.
+     </p></div>
+
+<div class="guide-chapter" id="appendix"><h3>
+      8. Appendix (if applicable)
+     </h3><p>
+      Use the appendix for additional details (e.g., prompts, hyperparameters and supplementary results) that are useful for reproducing the experiments.
+     </p></div>
+
+
+</section><section class="guide-section" id="key-principles">
+
+<h2>
+      3. Key principles
+     </h2>
+<ul class="guide-principles">
+<li>
+<strong>
+        Reproducibility:
+       </strong>
+       We strongly encourage you to release your code and system configurations.
+      </li>
+<li>
+<strong>
+        Transparency:
+       </strong>
+       Report all models, resources and methods used, including those used in intermediate steps. Do not use the test data for training or tuning your system.
+      </li>
+<li>
+<strong>
+        Analysis:
+       </strong>
+       Explain what the results tell us about your approach.
+      </li>
+<li>
+<strong>
+        Scientific contribution:
+       </strong>
+       A simple method or an experiment that did not work can be as interesting as a high-performing system. A high ranking is not the only measure of a paper's contribution.
+      </li>
+<li>
+<strong>
+        Clarity:
+       </strong>
+       Write for readers who are familiar with the task but not with your system. Use examples where they help explain your method or findings.
+      </li>
+</ul>
+
+</section><section class="guide-section" id="further-information">
+
+<h2>
+      4. Further information
+     </h2>
+<ul class="restrictions">
+<li>
+<a href="https://argpart.github.io/">
+        PART shared task website
+       </a>
+</li>
+<li>
+<a href="https://github.com/acl-org/acl-style-files">
+        ACL formatting guidelines and templates
+       </a>
+</li>
+</ul>
+
+</section></div></div></main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<div class="footer-logos">
+<a href="https://www.universiteitleiden.nl/" rel="noopener" target="_blank">
+<img alt="Universiteit Leiden — The Netherlands" class="logo-leiden" decoding="async" height="80" loading="lazy" src="https://argpart.github.io/assets/logo-universiteit-leiden-international.svg" width="142"/>
+</a>
+<a href="https://www.uu.nl/en" rel="noopener" target="_blank">
+<img alt="Utrecht University" decoding="async" height="40" loading="lazy" src="https://argpart.github.io/assets/uu-logo.svg" width="148"/>
+</a>
+<a href="https://www.rug.nl" rel="noopener" target="_blank">
+<img alt="Rijksuniversiteit Groningen" decoding="async" height="40" loading="lazy" src="https://argpart.github.io/assets/rug-logo.svg" width="169"/>
+</a>
+<a href="https://www.tudelft.nl/" rel="noopener" target="_blank">
+<img alt="TU Delft" decoding="async" height="40" loading="lazy" src="https://argpart.github.io/assets/tudelft-logo.svg" width="103"/>
+</a>
+</div>
+<p class="footer-note">
+      PART shared task, ArgMining 2027 · data on
+      <a href="https://huggingface.co/datasets/michiel/argpart" rel="noopener">
+       Hugging Face
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="./">PART home</a>
-        <a href="./#papers">System papers</a>
-        <a href="https://openreview.net/group?id=eacl.org/EACL/2027/Workshop/ArgMining_Shared-Task_PART">OpenReview</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section>
-      <div class="wrap guidelines">
-        <p class="back"><a href="./#papers">&larr; Back to the shared task website</a></p>
-        <p class="kicker">Parameterized Argumentative Reasoning Task (PART)</p>
-        <h1>PART 2027 &mdash; System Paper Submission Guidelines</h1>
-        <p>We invite all teams participating in PART 2027 to submit a system paper. We are particularly interested in what we can learn from the different approaches: Which reasoning puzzles can the systems solve? Which ones are still difficult, and why? Below are our guidelines for preparing the papers.</p>
-        <h2>1. Submission requirements</h2>
-        <ul>
-          <li><strong>Submission deadline:</strong> December 31, 2026.</li>
-          <li><strong>Page limit:</strong> 4 pages, excluding references.</li>
-          <li><strong>Formatting:</strong> Official <a href="https://github.com/acl-org/acl-style-files">ACL template</a>.</li>
-          <li><strong>Paper format:</strong> PDF.</li>
-          <li><strong>OpenReview registration:</strong> Please use your institutional email addresses when registering on OpenReview.</li>
-          <li><strong>Suggested title format:</strong> Team Name at PART 2027: Your Contribution.</li>
-          <li><strong>Submission platform:</strong> <a href="https://openreview.net/group?id=eacl.org/EACL/2027/Workshop/ArgMining_Shared-Task_PART">OpenReview</a>.</li>
-        </ul>
-        <h2>2. Recommended paper structure</h2>
-        <h3>1. Abstract</h3>
-        <p>Summarize your approach and the main findings in a few sentences.</p>
-        <h3>2. Introduction</h3>
-        <ul>
-          <li>Briefly introduce the shared task and its relevance to argumentative reasoning.</li>
-          <li>State which subtask(s) you participated in.</li>
-          <li>Summarize your approach and explain what is distinctive about it.</li>
-          <li>Highlight your key findings.</li>
-        </ul>
-        <h3>3. Background</h3>
-        <ul>
-          <li>Briefly describe the task, including its inputs and expected outputs.</li>
-          <li>Summarize the dataset and its main characteristics.</li>
-          <li>Discuss previous work that is relevant to your approach.</li>
-        </ul>
-        <p>Avoid repeating extensive details about the shared task that will be covered in the overview paper.</p>
-        <p>Please cite the PART overview paper. For now, you can use a placeholder citation with the title <em>PART 2027: Shared Task on Parameterized Argumentative Reasoning</em>.</p>
-        <h3>4. System Description</h3>
-        <ul>
-          <li>Explain how your system takes a reasoning puzzle as input and produces an answer.</li>
-          <li>Describe the models, algorithms, rules or prompts you use and explain your main design choices.</li>
-          <li>If your system has several components, explain how they work together.</li>
-          <li>If you submitted several runs, explain how their configurations differ.</li>
-          <li>Use an example, a figure or pseudocode if it helps explain your approach.</li>
-        </ul>
-        <h3>5. Experimental Setup</h3>
-        <p>Provide the details another researcher would need to reproduce your experiments. Depending on your approach, these may include:</p>
-        <ul>
-          <li>Models used, their versions, parameter counts, and licenses.</li>
-          <li>Training and validation data, including any external or synthetic data, where permitted.</li>
-          <li>Preprocessing, training procedures, and relevant hyperparameters.</li>
-          <li>Prompts, decoding configurations, and post-processing procedures, where applicable.</li>
-          <li>External tools, libraries, and computational resources.</li>
-          <li>Evaluation metrics and model selection procedures.</li>
-        </ul>
-        <p>Explain how your system meets the task's restrictions on model size and the use of external models and APIs, where applicable.</p>
-        <h3>6. Results and Analysis</h3>
-        <p>Report and analyze the results of your submitted systems.</p>
-        <h4>Quantitative results</h4>
-        <ul>
-          <li>Report performance on all three test sets for the subtasks you participated in.</li>
-          <li>Use the official evaluation metrics.</li>
-          <li>Indicate which run produced each result.</li>
-          <li>Where possible, compare your approaches with one another and with relevant baselines.</li>
-        </ul>
-        <h4>Performance analysis</h4>
-        <p>What kinds of puzzles does your system solve well, and what makes others difficult? We encourage you to investigate questions such as:</p>
-        <ul>
-          <li>How does performance change as the puzzles become more complex (e.g., as the argumentation graphs grow)?</li>
-          <li>Does changing the order of the testimonies or adding irrelevant information affect performance?</li>
-          <li>Is the system sensitive to changes in witness names or how attacks are expressed?</li>
-          <li>How well does the system generalize to puzzles that differ from those in the training data?</li>
-          <li>For systems with several components, how much does each component contribute?</li>
-        </ul>
-        <h4>Error analysis</h4>
-        <p>Identify common errors and show a few examples of puzzles your system failed to solve. Discuss why you think it failed.</p>
-        <p>You may also report experiments conducted after the submission deadline. Keep these results separate from the official results, which remain unchanged.</p>
-        <h3>7. Conclusion</h3>
-        <p>Summarize what you learned, discuss the limitations of your approach and suggest directions for future work.</p>
-        <h3>8. Appendix (if applicable)</h3>
-        <p>Use the appendix for additional details (e.g., prompts, hyperparameters and supplementary results) that are useful for reproducing the experiments.</p>
-        <h2>3. Key principles</h2>
-        <ul>
-          <li><strong>Reproducibility:</strong> We strongly encourage you to release your code and system configurations.</li>
-          <li><strong>Transparency:</strong> Report all models, resources and methods used, including those used in intermediate steps. Do not use the test data for training or tuning your system.</li>
-          <li><strong>Analysis:</strong> Explain what the results tell us about your approach.</li>
-          <li><strong>Scientific contribution:</strong> A simple method or an experiment that did not work can be as interesting as a high-performing system. A high ranking is not the only measure of a paper's contribution.</li>
-          <li><strong>Clarity:</strong> Write for readers who are familiar with the task but not with your system. Use examples where they help explain your method or findings.</li>
-        </ul>
-        <h2>4. Further information</h2>
-        <ul>
-          <li><a href="https://argpart.github.io/">PART shared task website</a></li>
-          <li><a href="https://github.com/acl-org/acl-style-files">ACL formatting guidelines and templates</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap"><p>PART 2027 &middot; ArgMining 2027</p></div>
-  </footer>
+      · submissions &amp; questions:
+      <a href="mailto:argpart2027@gmail.com">
+       argpart2027@gmail.com
+      </a>
+      (see
+      <a href="https://argpart.github.io/#submission">
+       subject lines
+      </a>
+      )
+     </p>
+</div>
+<nav aria-label="Footer" class="footer-nav">
+<a href="https://argpart.github.io/#dates">
+      Dates
+     </a>
+<a href="https://argpart.github.io/#task">
+      Task
+     </a>
+<a href="https://argpart.github.io/#example">
+      Example
+     </a>
+<a href="https://argpart.github.io/#dataset">
+      Dataset
+     </a>
+<a href="https://argpart.github.io/#submission">
+      Submit
+     </a>
+<a href="https://argpart.github.io/#evaluation">
+      Evaluation
+     </a>
+<a href="https://argpart.github.io/#organizers">
+      Organizers
+     </a>
+<a href="https://argpart.github.io/#references">
+      References
+     </a>
+</nav>
+</div>
+</footer>
 </body>
 </html>
