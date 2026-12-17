@@ -133,14 +133,6 @@ def task_table(data, task):
     out.append("        </tbody>")
     out.append("    </table>")
     out.append("</div>")
-
-    noted = [r for r in runs if r.get("note")]
-    for r in noted:
-        marks = escape("".join(run_marks(r)))
-        out.append(
-            f'<p class="table-note"><span class="lb-mark">{marks}</span> '
-            f'{escape(r["team"])}, run {r["run"]}: {escape(r["note"])}</p>'
-        )
     return out
 
 
