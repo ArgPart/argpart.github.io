@@ -633,6 +633,107 @@ code {
   .guide-layout { display: block; }
 }
 
+/* ---------- leaderboard ---------- */
+
+.lb-intro { padding-bottom: var(--space-section); }
+.lb-intro .fact-grid { margin-top: 0; margin-bottom: var(--space-section); }
+
+.lb-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0 0 2.5rem;
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+}
+
+.lb-jump-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.lb-jump a {
+  text-decoration: none;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  padding: 0.35em 1em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.lb-jump a:hover { background: var(--blue); color: #fff; }
+
+.lb-legend {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.6em 0 0;
+}
+.lb-legend li { margin-bottom: 0.3em; }
+.lb-legend .lb-mark { display: inline-block; width: 1.2em; }
+
+.lb-mark {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--orange);
+}
+
+section.lb-section { padding-top: 0; }
+
+.lb-scroll {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+}
+.lb-scroll:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+.lb-table { font-size: 0.85rem; }
+.lb-table th,
+.lb-table td { padding: 0.55em 0.8em; vertical-align: baseline; }
+
+.lb-table thead th { font-size: 0.72rem; vertical-align: bottom; }
+.lb-table thead tr:first-child th.lb-group {
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+.lb-table thead th.lb-group + th.lb-group,
+.lb-table thead tr:last-child th:nth-child(3) {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.lb-table tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lb-table .lb-rank,
+.lb-table .lb-run { text-align: center; white-space: nowrap; }
+.lb-table td.lb-rank { font-weight: 700; color: var(--blue); }
+
+.lb-table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lb-table td.num:nth-child(6) { border-left: 1px solid var(--line); }
+.lb-table td.num strong { color: var(--blue); }
+
+.lb-table tbody tr.lb-flagged th,
+.lb-table tbody tr.lb-flagged td { color: #8a8f99; }
+.lb-table tbody tr.lb-flagged th { font-weight: 400; }
+.lb-table tbody tr.lb-flagged .lb-mark { color: var(--orange); }
+
+.lb-note { font-weight: 400; color: var(--muted); font-size: 0.9em; }
+
+@media print {
+  .lb-jump { display: none; }
+  .lb-scroll { overflow: visible; border: 0; }
+  .lb-table tbody tr.lb-flagged th,
+  .lb-table tbody tr.lb-flagged td { color: #555; }
+}
+
 /* ---------- footer ---------- */
 
 .site-footer {
